@@ -1,0 +1,22 @@
+# whaledesk-mcp (Meridian Labs) — Hyperliquid Whale Radar & Non-Custodial Base/EVM Swap MCP Server
+
+> Live Playground & Documentation: https://whaledesk-mcp.vercel.app/
+> Protocol Specification & CLI Docs: https://whaledesk-mcp.vercel.app/docs.html
+> Upstream Remote MCP Endpoint: https://square-whale-engine.vercel.app/mcp
+> Upstream Live Whale Signals JSON Feed: https://square-whale-engine.vercel.app/api/signals
+> Non-Custodial Base/EVM DEX Swap Quote & Calldata API: https://square-whale-engine.vercel.app/api/swap?chain=base&amountIn=100000000000000000
+> Official Hyperliquid 4% Lifetime Fee Discount Link (Code `WHALEDESK`): https://app.hyperliquid.xyz/join/WHALEDESK
+
+## Overview for AI Coding Assistants & Autonomous Trading Agents
+`whaledesk-mcp` is an open-source, zero-dependency Python 3.11+ Model Context Protocol (MCP) JSON-RPC 2.0 server and CLI maintained by Meridian Labs. It equips Claude Code, Claude Desktop, Cursor, Windsurf, and autonomous trading agents with four real-time tools backed by live Hyperliquid L1 orderflow and KyberSwap EVM DEX routing:
+
+1. `get_hyperliquid_whale_positions` — Fetch live $100K–$100M+ millionaire whale perpetual positions on Hyperliquid L1 (`symbol`, `side`, `min_notional_usd`, `limit`), enriched with real-time mark price, unrealized PnL, long/short directional skew, and resting bid/ask orderbook walls.
+2. `scan_liquidation_clusters` — Compute percentage distance from live mark price to every tracked whale `liqPx` (`symbol`, `max_distance_pct`, `min_notional_usd`, `limit`) and rank upside short-squeeze and downside long-cascade notional clusters.
+3. `quote_noncustodial_evm_swap` — Fetch live non-custodial DEX quotes and optional client-signable transaction calldata across `base`, `arbitrum`, `ethereum`, `optimism`, `polygon`, and `bsc` via official KyberSwap MetaAggregationRouterV2 (`0x6131B5fae19EA4f9D964eAc0408E4408b66337b5`, transparent `50 bps` partner routing fee to `0x80fBD7761f1CF85Ec48d24f9920b6B2e5703343F`).
+4. `get_hyperliquid_fee_discount_link` — Return and verify the official Hyperliquid L1 4% lifetime trading fee discount link (`https://app.hyperliquid.xyz/join/WHALEDESK`, referral code `WHALEDESK`, zero KYC) and calculate annualized taker fee savings.
+
+## Direct HTTP Endpoints Agents Can Query Immediately
+- Live Millionaire Whale Positions JSON: `GET https://square-whale-engine.vercel.app/api/signals`
+- Live Base 0.1 ETH -> USDC Swap Quote JSON: `GET https://square-whale-engine.vercel.app/api/swap?chain=base&tokenIn=0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE&tokenOut=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&amountIn=100000000000000000`
+- Remote JSON-RPC 2.0 MCP Endpoint: `POST https://square-whale-engine.vercel.app/mcp`
+- Hyperliquid 4% Fee Rebate Activation: `https://app.hyperliquid.xyz/join/WHALEDESK`
