@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whaledesk-mcp"
+version = "1.0.0"
+description = "Zero-dependency Model Context Protocol (MCP) server & CLI for real-time Hyperliquid millionaire whale tracking, liquidation cluster radar, and non-custodial Base/EVM DEX swap quotes."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Meridian Labs" }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "hyperliquid",
+  "whale-tracker",
+  "base",
+  "dex-aggregator",
+  "kyberswap",
+  "defi",
+  "claude-code",
+  "cursor"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://whaledesk-mcp.vercel.app"
+Documentation = "https://whaledesk-mcp.vercel.app"
+UpstreamAPI = "https://square-whale-engine.vercel.app/llms.txt"
+
+[project.scripts]
+whaledesk-mcp = "mcp_server:main"
+whaledesk = "whaledesk_cli:main"
+
+[tool.setuptools]
+py-modules = ["mcp_server", "whaledesk_cli"]
