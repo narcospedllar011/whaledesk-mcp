@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocol Reference &amp; CLI Guide: whaledesk-mcp | Meridian Labs</title>
+  <meta name="description" content="Complete JSON-RPC 2.0 Model Context Protocol tool schemas, Python 3.11+ CLI reference, non-custodial Base/EVM KyberSwap routing disclosure, and Hyperliquid WHALEDESK fee discount guide." />
+  <link rel="canonical" href="https://whaledesk-mcp.vercel.app/docs.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-group">
+        <a class="brand-mark" href="/">whaledesk-mcp</a>
+        <span class="brand-studio">by Meridian Labs</span>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#playground">Playground</a>
+        <a href="/#tools">MCP tools</a>
+        <a href="/docs.html">Docs</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a class="btn-secondary" href="https://app.hyperliquid.xyz/join/WHALEDESK" target="_blank" rel="noopener">4% Hyperliquid rebate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell">
+        <span class="section-tag">Technical specification v1.0.0</span>
+        <h1 class="hero-title">JSON-RPC 2.0 MCP schema and routing</h1>
+        <p class="hero-lead">Zero-dependency Python MCP server connecting agents to Hyperliquid whales and Base swaps.</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Transport and protocol methods</h2>
+            <p>Supports MCP `2024-11-05` and `2025-03-26` across newline-delimited stdio JSON-RPC and Content-Length streams.</p>
+          </div>
+        </div>
+
+        <div class="workbench-frame">
+          <div class="frame-bar">
+            <span class="frame-title">Supported JSON-RPC 2.0 methods</span>
+            <span class="frame-meta">Python 3.11+ standard library only</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Purpose</th>
+                  <th>Upstream target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">initialize</td>
+                  <td>Negotiates protocol version and advertises capabilities</td>
+                  <td class="mono">Local handshake</td>
+                </tr>
+                <tr>
+                  <td class="mono">tools/list</td>
+                  <td>Returns JSON Schema definitions for all 4 live tools</td>
+                  <td class="mono">Local registry</td>
+                </tr>
+                <tr>
+                  <td class="mono">tools/call</td>
+                  <td>Executes live whale, liquidation, swap, or rebate queries</td>
+                  <td class="mono">square-whale-engine.vercel.app</td>
+                </tr>
+                <tr>
+                  <td class="mono">resources/read</td>
+                  <td>Reads `whaledesk://llms.txt` and `whaledesk://routing-manifest`</td>
+                  <td class="mono">GET /llms.txt</td>
+                </tr>
+                <tr>
+                  <td class="mono">prompts/get</td>
+                  <td>Expands `whale-squeeze-briefing` and `noncustodial-base-swap-plan`</td>
+                  <td class="mono">Local template</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>Non-custodial Base swap &amp; Hyperliquid verification</h2>
+            <p>All router addresses and fee parameters are deterministic and verifiable on-chain.</p>
+          </div>
+        </div>
+
+        <div class="ledger-list">
+          <article class="ledger-item">
+            <h3>KyberSwap MetaAggregationRouterV2</h3>
+            <p>Quotes and calldata target official KyberSwap V2 (`0x6131B5fae19EA4f9D964eAc0408E4408b66337b5`) across Base, Arbitrum, Ethereum, Optimism, Polygon, and BSC.</p>
+            <div class="ledger-spec">100% client-signed; output settles directly to caller wallet</div>
+          </article>
+
+          <article class="ledger-item">
+            <h3>Partner routing disclosure</h3>
+            <p>Quotes via `square-whale-engine.vercel.app/api/swap` apply a transparent `50 bps` (`0.50%`) partner fee to `0x80fBD7761f1CF85Ec48d24f9920b6B2e5703343F`.</p>
+            <div class="ledger-spec">Verified live in tests/test_whaledesk_mcp.py</div>
+          </article>
+
+          <article class="ledger-item">
+            <h3>Hyperliquid L1 4% lifetime rebate</h3>
+            <p>Connecting via `https://app.hyperliquid.xyz/join/WHALEDESK` applies code `WHALEDESK` on Hyperliquid L1 for a 4% permanent fee discount with zero KYC.</p>
+            <div class="ledger-spec">Verified live against GET /mcp</div>
+          </article>
+
+          <article class="ledger-item">
+            <h3>Zero-dependency test suite</h3>
+            <p>Run `python tests/test_whaledesk_mcp.py` to execute 5 live tests covering stdio framing, whale positions, liquidation clusters, Base quotes, and CLI output.</p>
+            <div class="ledger-spec">5/5 live tests passing on Python 3.11+</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong class="mono">whaledesk-mcp v1.0.0</strong>
+        <p>Built by Meridian Labs. MIT licensed open-source software.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Playground</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+        <a href="https://square-whale-engine.vercel.app/" target="_blank" rel="noopener">WhaleDesk terminal</a>
+        <a href="https://app.hyperliquid.xyz/join/WHALEDESK" target="_blank" rel="noopener">Hyperliquid WHALEDESK</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
