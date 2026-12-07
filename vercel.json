@@ -1,0 +1,35 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/api/signals",
+      "destination": "https://square-whale-engine.vercel.app/api/signals"
+    },
+    {
+      "source": "/api/swap",
+      "destination": "https://square-whale-engine.vercel.app/api/swap"
+    },
+    {
+      "source": "/api/remote-mcp",
+      "destination": "https://square-whale-engine.vercel.app/mcp"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+      ]
+    }
+  ]
+}
